@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `models.json` fleet switched from `deepseek/deepseek-flash` to `zai/glm-5.3-flash`. GLM Flash only supports thinking levels `low`/`high`/`max` (provider `thinkingLevelMap`), so the 7-level scale collapses (`off`/`low` → `:low`, `medium`/`high` → `:high`, `xhigh`/`max` → `:max`) — any other suffix is rejected by pi.
+
 ## [0.2.0] - 2026-11-03
 
 ### Added
