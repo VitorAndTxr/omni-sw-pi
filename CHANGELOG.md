@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
+### Added
+
+- **Diagnose mode** — symptom-driven, read-only troubleshooting invoked via `/omni-sw diagnose <symptom>` (orchestrator trigger: message starting with `DIAGNOSE:`). Diagnose is not an SDLC phase: it never modifies application code, never executes anything, and keeps its own state (`diag.json` + append-only ledger `agent_docs/agency/DIAGNOSTICS.md`) instead of the pipeline `STATE.json`.
+- New subagent `omni-sw-diag` — no `edit` and no `bash` tools (structurally unable to modify code or execute anything): traces the data flow (production → transformation → persistence/transport → consumption), forms `arquivo:linha`-evidenced hypotheses, derives external-system schemas from the code (migrations/DDL, ORM entities, raw SQL, DTOs/OpenAPI, config — with origin marks) and writes ready-to-run, strictly read-only verification steps for the tools the person uses (pgAdmin/DBeaver/SSMS, Postman, portal).
+- New skill `omni-sw-diag` with literal templates: `DIAGNOSIS.md` (symptom, data-flow table, hypothesis table, verification plan incl. external-systems and schema-discovery queries, blast radius, unknowns, route recommendation) and `REPORT.md` (self-contained, jargon-free handoff note for a third party, with numbered asks and a required "what we are NOT asking for" section).
+- Verdict routing by the orchestrator: `FIX_LOCAL` → TL surgical hotfix (quality check + CHANGELOG afterwards), `NEW_STORY` → bug story in the backlog feeding the normal lite/full flow, `HANDOFF` → `REPORT.md` handoff artifact (manual return cycle), `NEEDS_INFO` → questions back to the user (max 2 rounds, same diag session resumed). A pre-gate enforces the `agent_docs/diagnostics/<diag-id>/` write whitelist; anti-loop limits cap re-dispatch, `NEEDS_INFO` rounds and hotfix escalation.
+- `agency_cli diag` (`init`/`prepare`/`verdict`/`list`): creates `agent_docs/diagnostics/<slug>-<timestamp>/diag.json`, builds the diag entry prompt, validates verdict coherence (`FIX_LOCAL` requires `confidence != low`; `HANDOFF` requires `REPORT.md`) and appends the ledger line; model routing key `diagnose:diag` in `models.json`.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added

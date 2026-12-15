@@ -20,6 +20,7 @@ Commands:
     report      Markdown report generation
     state       Persistent state machine (init, update, gate-record, query, can-proceed, summary)
     decision    Decision Log system (add, list, get, summary)
+    diag        Diagnose mode (init, prepare, verdict, list) — read-only troubleshooting verdicts
     pipeline    Feature-based parallel execution pipelines (group, agents, status, ready-for)
     worktree    Instance isolation and lane merge management (init, status, merge, pr, remove)
     metrics     Workflow observability (dashboard, stories, phase, export)
@@ -52,6 +53,7 @@ from commands.tokens import handle_tokens
 from commands.report import handle_report
 from commands.state import handle_state
 from commands.decision import handle_decision
+from commands.diag import handle_diag
 from commands.pipeline import handle_pipeline
 from commands.metrics import handle_metrics
 from commands.notify import handle_notify
@@ -72,6 +74,7 @@ COMMANDS = {
     "report": handle_report,
     "state": handle_state,
     "decision": handle_decision,
+    "diag": handle_diag,
     "pipeline": handle_pipeline,
     "worktree": handle_worktree,
     "metrics": handle_metrics,

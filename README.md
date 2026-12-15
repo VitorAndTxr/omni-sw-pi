@@ -58,11 +58,33 @@ The extension writes a path manifest to `~/.pi/agent/omni-sw.json` so skills res
 
 The orchestrator drives all eight phases, evaluates gates, handles feedback loops, and surfaces questions to you.
 
+## Diagnose mode
+
+Symptom-driven, read-only troubleshooting — usable at any time, with no SDLC run:
+
+```bash
+/omni-sw diagnose "the API returns totals inconsistent with the orders table"
+```
+
+The orchestrator spawns the `omni-sw-diag` subagent, which traces the data flow through the code, builds `arquivo:linha`-evidenced hypotheses, and writes a verification plan: commands, queries and ready-to-run **read-only** diagnostic scripts that *you* execute against external systems (database, queue, third-party API, portal). The agent never modifies application code and never executes anything — no `edit`, no `bash`.
+
+It closes with exactly one verdict, and the orchestrator routes it:
+
+| Verdict | Meaning | Routing |
+| ------- | ------- | ------- |
+| `FIX_LOCAL` | confirmed cause, small local fix | TL applies a surgical hotfix |
+| `NEW_STORY` | confirmed cause, planned fix | bug story added to the backlog |
+| `HANDOFF` | resolution depends on a third party | self-contained `REPORT.md` for the recipient |
+| `NEEDS_INFO` | missing evidence you can provide | questions back to you (max 2 rounds) |
+
+Artifacts live under `agent_docs/diagnostics/<slug>-<timestamp>/` (`DIAGNOSIS.md`, `REPORT.md` on handoff, `diag.json`, optional read-only `scripts/`), tracked by `agency_cli diag`.
+
 ## Entry points
 
 | Entry point | What it does |
 | ------------- | -------------- |
 | `/omni-sw <objective>` | Extension command: starts the TDD SDLC. `/omni-sw status` prints resolved paths. |
+| `/omni-sw diagnose <symptom>` | Extension command: starts a read-only diagnose (see [Diagnose mode](#diagnose-mode)). |
 | `/skill:omni-sw-orchestrator <objective>` | Same workflow, via the skill system. |
 | `omni_sw_cli` tool | Lets the model run the agency CLI directly, with no path guessing. |
 | `/skill:omni-sw-<role> <phase>` | Invoke a single role/phase manually (e.g. `/skill:omni-sw-qa specify`). |

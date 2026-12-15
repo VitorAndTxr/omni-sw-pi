@@ -23,5 +23,6 @@
   "document:tl": "zai/glm-5.3-flash:high",
   "document:po": "zai/glm-5.3-flash:low",
   "document:dev": "zai/glm-5.3-flash:low",
-  "document:qa": "zai/glm-5.3-flash:low"
+  "document:qa": "zai/glm-5.3-flash:low",
+  "diagnose:diag": "zai/glm-5.3-flash:high"
 }

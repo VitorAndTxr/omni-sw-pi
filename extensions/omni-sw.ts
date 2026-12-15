@@ -28,7 +28,7 @@ const MANIFEST = join(MANIFEST_DIR, "omni-sw.json");
 /** Top-level agency_cli subcommands the tool is allowed to run. */
 const ALLOWED_SUBCOMMANDS = new Set([
 	"init", "setup", "phase", "gate", "agent", "backlog", "scan",
-	"diagram", "tokens", "report", "state", "decision", "pipeline",
+	"diagram", "tokens", "report", "state", "decision", "diag", "pipeline",
 	"metrics", "notify",
 ]);
 
@@ -125,7 +125,7 @@ export default function omniSwExtension(pi: ExtensionAPI) {
 		name: "omni_sw_cli",
 		label: "Omni-SW CLI",
 		description:
-			"Run the bundled Omni-SW agency CLI for deterministic SDLC operations: init, setup, phase, gate, agent, backlog, state, pipeline, metrics, report, decision, notify, scan, diagram, tokens.",
+			"Run the bundled Omni-SW agency CLI for deterministic SDLC operations: init, setup, phase, gate, agent, backlog, state, pipeline, metrics, report, decision, diag, notify, scan, diagram, tokens.",
 		promptSnippet: "Run deterministic Omni-SW SDLC operations (phases, gates, backlog, state)",
 		promptGuidelines: [
 			"Use omni_sw_cli for Omni-SW agency operations instead of reconstructing agency_cli.py paths in bash.",
@@ -184,7 +184,7 @@ export default function omniSwExtension(pi: ExtensionAPI) {
 	});
 
 	pi.registerCommand("omni-sw", {
-		description: "Start the Omni-SW TDD SDLC for an objective: /omni-sw <objective>. Use /omni-sw status for paths.",
+		description: "Start the Omni-SW TDD SDLC for an objective: /omni-sw <objective>. Use /omni-sw diagnose <symptom> for read-only troubleshooting. Use /omni-sw status for paths.",
 		handler: async (args, ctx) => {
 			const objective = args.trim();
 			if (!objective || objective === "status" || objective === "info") {
@@ -197,6 +197,15 @@ export default function omniSwExtension(pi: ExtensionAPI) {
 					].join("\n"),
 					python ? "info" : "warning",
 				);
+				return;
+			}
+			if (objective === "diagnose" || objective.startsWith("diagnose ") || objective.startsWith("diagnose:")) {
+				const symptom = objective.replace(/^diagnose[:\s]*/, "").trim();
+				if (!symptom) {
+					ctx.ui.notify("Uso: /omni-sw diagnose <descrição do problema>", "info");
+					return;
+				}
+				pi.sendUserMessage(`/skill:omni-sw-orchestrator DIAGNOSE: ${symptom}`);
 				return;
 			}
 			if (!python) {
