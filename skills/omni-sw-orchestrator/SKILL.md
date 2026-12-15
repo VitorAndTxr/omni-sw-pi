@@ -2,15 +2,8 @@
 name: omni-sw-orchestrator
 thinking: high
 description: >-
-  SDLC Orchestrator — Manages the full Software Development Agency workflow end-to-end.
-  Takes a project objective as argument and drives a TDD workflow across 8 phases (Plan,
-  Design & Contracts, Validate, Specify (RED), Implement (GREEN), Review, Verify, Document)
-  by spawning PM, PO, TL, Dev, and QA agents in the correct sequence with gate evaluation
-  and feedback loops. Use when: (1) starting a full
-  project build from objective to delivery (/skill:omni-sw-orchestrator "objective"), (2) user says
-  "orchestrate", "run the agency", "full workflow", "build this project", "start the agency",
-  "run sdlc", or (3) user wants automated multi-agent SDLC execution instead of manually
-  invoking each agent skill.
+  Omni-SW SDLC orchestrator: drive the 8-phase TDD flow with PM, PO, TL, Dev and QA agents.
+  Triggers: orchestrate, run the agency, run sdlc, full workflow.
 argument-hint: <objective describing what to build>
 
 ---
@@ -409,6 +402,8 @@ python {CLI} gate parse --file {DOCS_PATH}/REVIEW.md --phase review
 python {CLI} gate parse --file {DOCS_PATH}/TEST_REPORT.md --phase test
 # Returns: {found, verdict, tests_passed, tests_failed}
 ```
+
+**Quality gate (Implement/Verify):** before accepting the Implement wave and moving on to Review, run `python {CLI} quality check --project-root {PROJECT_ROOT}`. `ok: false` loops back to the Implement agents (same sessions) with the error list — it does NOT count as a formal gate iteration. The Verify phase runs it too and reports the verdict alongside `TEST_REPORT.md`.
 
 After parsing the verdict, record it in state:
 

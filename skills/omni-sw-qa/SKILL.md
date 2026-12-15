@@ -1,16 +1,8 @@
 ---
 name: omni-sw-qa
 description: >-
-  QA Specialist — Quality guardian. Ensures the system meets acceptance criteria
-  through structured testing, test design, and quality review. Uses xUnit with
-  FluentAssertions; integration tests use WebApplicationFactory. Use when:
-  (1) assessing testability risks during planning (/skill:omni-sw-qa plan), (2) reviewing
-  architecture and contract testability (/skill:omni-sw-qa design), (3) reviewing code for correctness
-  and edge cases (/skill:omni-sw-qa review), (4) authoring the failing business-rule test suite from
-  contracts (/skill:omni-sw-qa specify), (5) verifying the frozen suite, coverage and AC traceability
-  (/skill:omni-sw-qa test), (6) documenting test strategy and coverage (/skill:omni-sw-qa document), or
-  (7) user says "qa", "quality", "test", "testing", "write tests", "run tests", "test report",
-  "bug report".
+  Omni-SW QA: author the failing business-rule test suite and verify coverage and AC traceability.
+  Triggers: qa, test, testing, write tests, test report.
 ---
 
 # QA Specialist Agent
@@ -110,7 +102,7 @@ Independently verify the frozen suite against the implementation. The suite was 
 4. Read `{DOCS_PATH}/ARCHITECTURE.md`, `{DOCS_PATH}/REVIEW.md`, `CLAUDE.md`, and source code.
 5. Execution you own here: run the frozen suite from `tests/` in a clean environment, plus integration/e2e and regression. Do NOT author or rewrite business-rule tests in this phase — a test defect goes back to Specify.
 6. Verify: all tests green, contract tests green, 100% of `Must` ACs traced to a passing test, and the suite not weakened since the RED baseline.
-7. Produce `{DOCS_PATH}/TEST_REPORT.md` following `../omni-sw-shared/templates/TEST_REPORT.md`.
+7. Produce `{DOCS_PATH}/TEST_REPORT.md` following `../omni-sw-shared/templates/TEST_REPORT.md`. Include one line with the quality verdict from `python "{CLI_PATH}" quality check --project-root "{PROJECT_ROOT}"` (`ok`, `error_count`, `warning_count`).
 8. If tests pass: transition stories to "Done":
 
    ```bash

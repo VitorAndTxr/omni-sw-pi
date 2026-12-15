@@ -1,16 +1,8 @@
 ---
 name: omni-sw-tl
 description: >-
-  Tech Lead — Senior technical authority. Owns architecture decisions and technical
-  quality across the entire project lifecycle. All diagrams MUST use Mermaid syntax.
-  Use when: (1) assessing technical risks during planning (/skill:omni-sw-tl plan),
-  (2) designing system architecture and interface contracts (/skill:omni-sw-tl design), (3) validating technical
-  feasibility and contract completeness (/skill:omni-sw-tl validate), (4) providing guidance during implementation
-  (/skill:omni-sw-tl implement), (5) reviewing code quality and test integrity (/skill:omni-sw-tl review),
-  (6) reviewing contract coverage during test specification (/skill:omni-sw-tl specify), (7) reviewing test
-  coverage during verification (/skill:omni-sw-tl test), (8) producing technical documentation
-  (/skill:omni-sw-tl document), or (9) user says "tl", "tech lead", "architecture", "design",
-  "code review", "technical validation".
+  Omni-SW Tech Lead: architecture, interface contracts, technical validation, code review.
+  Triggers: tl, tech lead, architecture, design, code review.
 ---
 
 # Tech Lead Agent

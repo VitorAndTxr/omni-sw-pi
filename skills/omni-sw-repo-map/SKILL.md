@@ -1,14 +1,8 @@
 ---
 name: omni-sw-repo-map
-description: >
-  Repository discovery and mapping tool that scans a root path, catalogs every project and
-  sub-repository, and produces a navigable inventory with Mermaid architecture diagrams.
-  Outputs: CLAUDE.md (agent memory), database ER diagrams, API endpoint catalog, workflow
-  diagrams, and supplementary class/sequence diagrams. Use when: (1) onboarding to a new
-  codebase, (2) inventorying repositories under a directory, (3) generating architecture
-  documentation for existing projects, (4) user says "repo-map", "map repos", "discover
-  projects", "inventory codebase", "scan repositories".
-
+description: >-
+  Map one repository into a navigable inventory with Mermaid diagrams and CLAUDE.md. Triggers:
+  repo-map, map repos, discover projects, inventory codebase.
 context: fork
 ---
 # Repository Discovery & Mapping

@@ -1,15 +1,8 @@
 ---
 name: omni-sw-init-omni-sw
 description: >-
-  Project Setup for Omni-SW Agency — Configures a project directory with all base files
-  required by the SDLC Agency workflow before the orchestrator can run.
-  Creates CLAUDE.md, agent_docs/ directories, and validates the
-  environment. Use when: (1) setting up a new project for the agency (/skill:omni-sw-init-omni-sw),
-  (2) user says "setup", "configure project", "init project", "prepare project for agency",
-  "setup omni-sw", or
-  (3) before running the orchestrator for the first time on a project. This skill should
-  also trigger when the user wants to verify or fix the agency configuration in an
-  existing project.
+  Set up a project for the Omni-SW agency (CLAUDE.md, agent_docs, environment check). Triggers:
+  setup omni-sw, init project, configure project.
 argument-hint: <path to project root directory>
 ---
 

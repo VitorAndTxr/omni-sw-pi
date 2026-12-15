@@ -1,14 +1,8 @@
 ---
 name: omni-sw-project-map
-description: >
-  Multi-repository project mapping orchestrator. Discovers all git repositories
-  under a project root, maps each in parallel using repo-map, then aggregates into
-  project-level documentation with cross-repo service maps, shared database diagrams,
-  and inter-service workflow documentation.
-  Use when: (1) onboarding to a multi-repo project, (2) user says "project-map",
-  "map project", "map all repos", (3) generating architecture documentation for
-  a project with multiple repositories.
-
+description: >-
+  Map every git repo under a project root into cross-repo docs (service map, shared DBs).
+  Triggers: project-map, map project, map all repos.
 ---
 # Multi-Repository Project Mapping
 

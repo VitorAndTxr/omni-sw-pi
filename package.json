@@ -1,6 +1,6 @@
 {
   "name": "pi-omni-sw",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "TDD-oriented multi-agent SDLC agency for pi: PM, PO, TL, Dev and QA skills + subagents, driven by a deterministic Python CLI.",
   "keywords": [
     "pi-package",

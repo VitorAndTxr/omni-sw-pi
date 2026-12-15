@@ -1,6 +1,8 @@
 ---
 name: omni-sw-skill-creator
-description: Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.
+description: >-
+  Create or update an Omni-SW skill: structure, triggers and validation. Triggers: create skill,
+  new skill, skill from docs.
 license: Complete terms in LICENSE.txt
 ---
 

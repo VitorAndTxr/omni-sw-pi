@@ -1,14 +1,8 @@
 ---
 name: omni-sw-pm
 description: >-
-  Product Manager — Senior business strategist and agency's primary client interface.
-  Translates business needs into project objectives, identifies risks, estimates effort,
-  and owns business-level documentation. Use when: (1) starting a new project and gathering
-  requirements (/skill:omni-sw-pm plan), (2) migrating a legacy BACKLOG.md to the JSON backlog system
-  (/skill:omni-sw-pm migrate), (3) validating design against business objectives (/skill:omni-sw-pm validate),
-  (4) producing user-facing documentation like README and CHANGELOG (/skill:omni-sw-pm document), or
-  (5) user says "pm", "product manager", "project brief", "business requirements",
-  "business validation", "changelog", "migrate backlog".
+  Omni-SW Product Manager: project brief, business risks, validation, README/CHANGELOG. Triggers:
+  pm, product manager, project brief, business requirements.
 ---
 
 # Product Manager Agent

@@ -14,6 +14,7 @@ python "$OMNI_SW_CLI" <group> <subcommand> [options]
 | `setup` | — | Full project setup: `CLAUDE.md`, dirs, optional hooks, `--verify`. |
 | `phase` | `sequence`, `next`, `artifacts`, `info`, `validate-artifacts`, `prepare` | Phase state machine. `prepare` returns ready waves + prompts. |
 | `gate` | `parse`, `check`, `extract-questions` | Parse `[VERDICT:*]` / `[GATE:*]` markers; iteration limits. |
+| `quality` | `check` | Deterministic build/lint gate: runs the project build command, returns a JSON verdict (`ok`, `exit_code`, `errors`, `warnings`, `summary`). |
 | `agent` | `model`, `name`, `list`, `prompt`, `order` | Agent matrix, model tier resolution, prompt generation. |
 | `backlog` | `validate-transition`, `phase-transition`, `batch-create`, `expected-status` | Batch backlog operations with permission checks. |
 | `state` | `init`, `update`, `gate-record`, `query`, `can-proceed`, `summary`, `checkpoint` | Persistent state machine. |
@@ -64,6 +65,14 @@ python "$OMNI_SW_CLI" gate parse --file DOCS/TEST_REPORT.md --phase test
 ```bash
 python "$OMNI_SW_CLI" state gate-record --state-path STATE.json --phase specify --verdict RED_PASS
 python "$OMNI_SW_CLI" phase next --current specify --verdict RED_PASS
+```
+
+### Run the quality gate
+
+```bash
+python "$OMNI_SW_CLI" quality check --project-root /path/to/project
+# Build command resolution: --command > CLAUDE.md `- Build: \`...\`` > agent_docs/agency/quality.json
+# Returns: { ok, exit_code, timed_out, duration_ms, error_count, warning_count, errors, warnings, output_tail, summary }
 ```
 
 ### Backlog transitions

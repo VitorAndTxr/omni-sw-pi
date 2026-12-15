@@ -1,14 +1,8 @@
 ---
 name: omni-sw-po
 description: >-
-  Product Owner — Bridge between client and technical team. Translates business
-  requirements into actionable user stories with acceptance criteria, prioritizes
-  the backlog, and resolves ambiguous business rules. Use when: (1) breaking down
-  a project brief into user stories (/skill:omni-sw-po plan), (2) migrating a legacy BACKLOG.md
-  to the JSON backlog system (/skill:omni-sw-po migrate), (3) reviewing design for business
-  rule compliance (/skill:omni-sw-po validate), (4) reviewing documentation for business accuracy
-  (/skill:omni-sw-po document), or (5) user says "po", "product owner", "backlog", "user stories",
-  "acceptance criteria", "business rules", "migrate backlog".
+  Omni-SW Product Owner: user stories with acceptance criteria, backlog order, business rules.
+  Triggers: po, product owner, user stories, acceptance criteria.
 ---
 
 # Product Owner Agent

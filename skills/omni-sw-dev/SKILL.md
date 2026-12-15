@@ -1,14 +1,8 @@
 ---
 name: omni-sw-dev
 description: >-
-  Developer Specialist — Execution-focused engineer. Writes production code following
-  the approved architecture and contracts, conventions from CLAUDE.md, and acceptance criteria from
-  the backlog. Use when: (1) identifying implementation risks during planning (/skill:omni-sw-dev plan),
-  (2) reviewing architecture and contracts for implementability (/skill:omni-sw-dev design), (3) writing
-  production code to make the frozen test suite green (/skill:omni-sw-dev implement), (4) adding inline
-  code documentation (/skill:omni-sw-dev document), or
-  (5) user says "dev", "developer", "implement", "write code", "build feature",
-  "fix code", "production code".
+  Omni-SW Developer: write production code against contracts until the frozen test suite is green.
+  Triggers: dev, implement, write code, build feature, fix code.
 ---
 
 # Developer Specialist Agent
@@ -68,7 +62,14 @@ Lead implementation. Write production code that faithfully implements the approv
    python {SCRIPT} render {BACKLOG_PATH}
    ```
 
-10. Instruct user to proceed to Review: `/skill:omni-sw-tl review`.
+10. Run the deterministic quality gate before reporting the phase done:
+
+   ```bash
+   python "{CLI_PATH}" quality check --project-root "{PROJECT_ROOT}"
+   ```
+
+   If `ok` is `false`, fix the reported errors and re-run — at most 3 local attempts. On success the closing message carries `[QUALITY:PASS] <summary>`; on exhausted attempts `[QUALITY:FAIL] <summary>` plus the error list.
+11. Instruct user to proceed to Review: `/skill:omni-sw-tl review`.
 
 **Important rules:**
 

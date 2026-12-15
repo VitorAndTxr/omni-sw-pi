@@ -6,9 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- **Deterministic quality gate** (`agency_cli quality check`): runs the project's build command as a subprocess and returns a JSON verdict (`ok`, `exit_code`, parsed `errors`/`warnings`, `summary`) — the verdict is the build command's exit code, nothing else. Command resolution: `--command` → `CLAUDE.md` `- Build:` line → `agent_docs/agency/quality.json`; missing config is an explicit `no_build_command` failure. Wired into Dev Implement (max 3 local fix loops, `[QUALITY:PASS]`/`[QUALITY:FAIL]` closing markers), the orchestrator Implement/Verify waves and the QA `TEST_REPORT.md`.
+
 ### Changed
 
 - `models.json` fleet switched from `deepseek/deepseek-flash` to `zai/glm-5.3-flash`. GLM Flash only supports thinking levels `low`/`high`/`max` (provider `thinkingLevelMap`), so the 7-level scale collapses (`off`/`low` → `:low`, `medium`/`high` → `:high`, `xhigh`/`max` → `:max`) — any other suffix is rejected by pi.
+- Skill catalog compacted for context budget: all 13 `skills/*/SKILL.md` frontmatter `description` blocks reduced to one sentence plus trigger keywords (the catalog block in Pi's system prompt went from 10.8 KB to 4.0 KB, ~2.6k → ~1.0k tokens per session). Phase/mode lists and `/skill:<name> <phase>` invocations stay in the skill body; the model indexes skills by `description` only.
+- Docs: new `docs/quality-gate.md` (spec of the quality gate), `quality` group added to `docs/cli-reference.md`.
 
 ## [0.2.0] - 2026-11-03
 

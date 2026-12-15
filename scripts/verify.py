@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -113,6 +114,55 @@ def check_skills_and_agents() -> None:
         ok(f"skills ({len(skill_files)}) and agents ({len(agent_files)}) OK")
 
 
+def check_quality_gate() -> None:
+    py = sys.executable
+    pass_cmd = f'"{py}" -c "import sys; sys.exit(0)"'
+    fail_cmd = f'"{py}" -c "import sys; sys.exit(3)"'
+    required_keys = {
+        "ok", "exit_code", "timed_out", "duration_ms",
+        "error_count", "warning_count", "errors", "warnings", "summary",
+    }
+    with tempfile.TemporaryDirectory(prefix="omni-quality-") as tmp:
+        tmp = str(Path(tmp))
+
+        data = run_cli("quality", "check", "--project-root", tmp, "--command", pass_cmd)
+        if data is not None:
+            missing = required_keys - data.keys()
+            if missing:
+                fail(f"quality pass case missing keys: {sorted(missing)}")
+            elif data.get("ok") is True and data.get("exit_code") == 0:
+                ok("quality gate pass case OK (exit 0)")
+            else:
+                fail(f"quality pass case wrong: ok={data.get('ok')}, exit={data.get('exit_code')}")
+
+        data = run_cli("quality", "check", "--project-root", tmp, "--command", fail_cmd)
+        if data is not None:
+            summary = str(data.get("summary", ""))
+            if (
+                data.get("ok") is False
+                and data.get("exit_code") == 3
+                and summary.startswith("Build failed")
+            ):
+                ok("quality gate fail case OK (exit 3, 'Build failed')")
+            else:
+                fail(
+                    f"quality fail case wrong: ok={data.get('ok')}, "
+                    f"exit={data.get('exit_code')}, summary={summary!r}"
+                )
+
+        claude = Path(tmp) / "CLAUDE.md"
+        claude.write_text(f"## Commands\n- Build: `{pass_cmd}`\n", encoding="utf-8")
+        data = run_cli("quality", "check", "--project-root", tmp)
+        if data is not None:
+            if data.get("ok") is True and data.get("command") == pass_cmd:
+                ok("quality gate CLAUDE.md resolution OK")
+            else:
+                fail(
+                    f"quality CLAUDE.md case wrong: ok={data.get('ok')}, "
+                    f"command={data.get('command')!r}"
+                )
+
+
 def main() -> int:
     print(f"pi-omni-sw verify — {ROOT}\n")
     if not CLI.is_file():
@@ -121,6 +171,7 @@ def main() -> int:
     check_phase_sequence()
     check_specify_wiring()
     check_skills_and_agents()
+    check_quality_gate()
     print()
     if failures:
         print(f"{len(failures)} check(s) failed.")

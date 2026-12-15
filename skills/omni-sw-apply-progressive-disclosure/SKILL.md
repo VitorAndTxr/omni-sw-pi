@@ -1,17 +1,8 @@
 ---
 name: omni-sw-apply-progressive-disclosure
 description: >-
-  Progressive Disclosure Optimizer — Analyze and restructure Claude Code configuration
-  files (CLAUDE.md, skills, commands, agents) to minimize token consumption. Supports
-  both project roots (CLAUDE.md) and skill directories (SKILL.md). Applies hierarchical
-  fragmentation, content indexing, skill extraction, and script extraction to reduce
-  startup/trigger context cost. Use when: (1) analyzing repository token budget
-  (/skill:omni-sw-apply-progressive-disclosure analyze), (2) optimizing CLAUDE.md or SKILL.md for
-  token efficiency (/skill:omni-sw-apply-progressive-disclosure optimize), (3) generating before/after
-  token reports (/skill:omni-sw-apply-progressive-disclosure report), (4) optimizing a skill directory
-  (/skill:omni-sw-apply-progressive-disclosure analyze <skill-path>), or (5) user says "optimize context",
-  "reduce tokens", "progressive disclosure", "context bloat", "token budget",
-  "fragment CLAUDE.md", "optimize skill".
+  Restructure CLAUDE.md and SKILL.md to cut context tokens (progressive disclosure). Triggers:
+  reduce tokens, context bloat, optimize context, token budget.
 argument-hint: analyze | optimize [--dry-run] | report [<path>]
 
 ---

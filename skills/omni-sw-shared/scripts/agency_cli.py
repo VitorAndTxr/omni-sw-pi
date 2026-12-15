@@ -24,6 +24,7 @@ Commands:
     worktree    Instance isolation and lane merge management (init, status, merge, pr, remove)
     metrics     Workflow observability (dashboard, stories, phase, export)
     notify      Windows toast notifications (send, phase-complete, sdlc-complete, input-needed)
+    quality     Deterministic build/lint quality gate (check)
     setup       Full project setup (CLAUDE.md, directories, hooks) — one-shot configuration
 """
 
@@ -54,6 +55,7 @@ from commands.decision import handle_decision
 from commands.pipeline import handle_pipeline
 from commands.metrics import handle_metrics
 from commands.notify import handle_notify
+from commands.quality import handle_quality
 from commands.setup import handle_setup
 from commands.worktree import handle_worktree
 
@@ -74,6 +76,7 @@ COMMANDS = {
     "worktree": handle_worktree,
     "metrics": handle_metrics,
     "notify": handle_notify,
+    "quality": handle_quality,
 }
 
 
